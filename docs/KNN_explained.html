@@ -507,7 +507,7 @@ th { background: var(--accent-wash); color: var(--accent-ink); }
 .hf-curve { fill: none; }
 .hf-zone { fill: color-mix(in srgb, var(--t3) 9%, transparent); }
 
-/* Day 12 additions: hero chart and chart captions */
+/* Day 11 additions: hero chart and chart captions */
 .chart-src .cap { display: block; color: var(--ink-2); margin-bottom: 3px; }
 .tbl-wrap.compare th { white-space: normal; }
 .tbl-wrap.compare td:first-child { font-weight: 600; color: var(--ink); }
@@ -526,7 +526,7 @@ th { background: var(--accent-wash); color: var(--accent-ink); }
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="#top">Machine Learning <span>Day 12</span></a>
+  <a class="brand" href="#top">Machine Learning <span>Day 11</span></a>
 
   <span class="spacer"></span>
   <span class="current" id="current" aria-live="polite"></span>
@@ -538,7 +538,7 @@ th { background: var(--accent-wash); color: var(--accent-ink); }
     <div class="frame">
       <header class="hero" id="top">
         <div>
-          <p class="series">Machine Learning, Day 12</p>
+          <p class="series">Machine Learning, Day 11</p>
           <h1>K-Nearest Neighbors Explained</h1>
           <p class="deck">How a model can predict without learning any rules at all: distances, scaling, choosing k, vote shares as probabilities, regression by averaging, the curse of dimensionality, and where the time really goes, with every number worked out.</p>
           <ul class="facts"><li>11 sections, from one newcomer to real data</li><li>11 short code blocks and 7 charts, all with real output</li><li>Every distance worked out by hand</li><li>Written for new learners</li></ul>
@@ -547,7 +547,7 @@ th { background: var(--accent-wash); color: var(--accent-ink); }
       </header>
       <article class="article" id="article">
 <section class="chapter tone-teal" id="start" data-label="" data-title="Introduction">
-<p>Every model so far has learnt something during training. Day 4's logistic regression learnt weights. Day 5's tree learnt questions. Days 6 to 11 combined hundreds of trees: side by side in Day 7's random forest, and one after another in the boosting methods of Days 8 to 11. <strong>K-nearest neighbors</strong> (KNN) learns nothing at all. <mark class="key">It keeps the training data, and when a new case arrives, it finds the k most similar past cases and copies their answer.</mark></p>
+<p>Every model so far has learnt something during training. Day 4's logistic regression learnt weights. Day 5's tree learnt questions. Days 6 to 10 combined hundreds of trees: side by side in Day 7's random forest, and one after another in the boosting methods of Days 8 to 10. <strong>K-nearest neighbors</strong> (KNN) learns nothing at all. <mark class="key">It keeps the training data, and when a new case arrives, it finds the k most similar past cases and copies their answer.</mark></p>
 
 <p>That sounds too simple to work, but it's how a lot of human judgement works too. An estate agent prices a flat by looking at similar flats that sold nearby. A doctor compares a new patient with the patients they've seen before. KNN does the same thing, with a precise definition of "similar".</p>
 
@@ -558,7 +558,7 @@ th { background: var(--accent-wash); color: var(--accent-ink); }
 
 <div class="term">
   <div class="term-label">Words from earlier days we'll use</div>
-  <p><strong>Cross-validation</strong> scores a model on several train/validation splits and averages the scores. We use the same 50 splits (5 folds, repeated 10 times) as Days 5 to 11, so all the scores can be compared. <strong>Bias</strong> is error from a model that's too simple; <strong>variance</strong> is error from a model that changes too much with its training data (Day 6).</p>
+  <p><strong>Cross-validation</strong> scores a model on several train/validation splits and averages the scores. We use the same 50 splits (5 folds, repeated 10 times) as Days 5 to 10, so all the scores can be compared. <strong>Bias</strong> is error from a model that's too simple; <strong>variance</strong> is error from a model that changes too much with its training data (Day 6).</p>
   <p><strong>Log loss</strong> (Day 4) punishes confident mistakes, and the <strong>Brier score</strong> (Day 9) is the average squared gap between a predicted probability and what happened. Lower is better for both.</p>
 </div>
 
@@ -967,7 +967,7 @@ nearest / farthest   0.00  0.01  0.04  0.07  0.12  0.43  0.60  0.72  0.80  0.90<
 <div class="output"><div class="output-label">Output</div><pre>712 training and 179 test passengers, 8 features
 without scaling, k = 5: 71.7%</pre></div>
 
-<p>Unscaled, KNN reaches only 71.7%: passengers are matched mostly on fare. Now let's scale and tune k, the distance (Manhattan or Euclidean) and the vote weights, over the same 50 folds as Days 5 to 11:</p>
+<p>Unscaled, KNN reaches only 71.7%: passengers are matched mostly on fare. Now let's scale and tune k, the distance (Manhattan or Euclidean) and the vote weights, over the same 50 folds as Days 5 to 10:</p>
 
 <div class="code-block"><div class="code-header"><span class="code-lang">Python</span><span class="code-desc">Tune KNN on the Titanic: k, distance and vote weights, over 50 folds</span></div><pre><code><span class="ln"><span class="kw">from</span> sklearn.pipeline <span class="kw">import</span> Pipeline</span>
 <span class="ln"><span class="kw">from</span> sklearn.model_selection <span class="kw">import</span> GridSearchCV</span>
@@ -1001,7 +1001,7 @@ chosen: {&#x27;knn__n_neighbors&#x27;: 15, &#x27;knn__p&#x27;: 1, &#x27;knn__wei
 
 <p>The best is <strong>k = 15</strong> with Manhattan distance and equal votes: <strong class="num">81.7%</strong> (±3.1%). k = 1 is clearly worst (75.3%), and Manhattan beats Euclidean in almost every row: Manhattan doesn't square the differences, so one big gap (a large fare, say) can't dominate. Distance weights are worse for every k up to 21, and here is why. 130 of the 712 training passengers share every detail with at least one other passenger (73 of them because their missing age was filled with the median), so the distance between them is 0. With distance weights, an exact match decides everything, and KNN ends up copying one or two passengers again, like k = 1.</p>
 
-<p>For comparison, on these 50 folds Day 5's tree scored 81.3%, Day 7's forest 82.9%, Day 8's AdaBoost 82.5%, Days 9 and 10's boosting models 83.0%, and Day 11's LightGBM 82.6%. <mark class="key">KNN is in the same range as the single tree, a little behind the ensembles.</mark> Now the test set:</p>
+<p>For comparison, on these 50 folds Day 5's tree scored 81.3%, Day 7's forest 82.9%, Day 8's AdaBoost 82.5%, and Days 9 and 10's boosting models 83.0%. <mark class="key">KNN is in the same range as the single tree, a little behind the ensembles.</mark> Now the test set:</p>
 
 <div class="code-block"><div class="code-header"><span class="code-lang">Python</span><span class="code-desc">The tuned KNN on the 179 test passengers</span></div><pre><code><span class="ln"><span class="kw">from</span> sklearn.metrics <span class="kw">import</span> log_loss, brier_score_loss</span>
 <span class="ln"></span>
@@ -1102,12 +1102,12 @@ all 13 features                    kd_tree  fit   24.8 ms   predict 4,128 distri
     <span class="chain-step">Keep features few and relevant</span><span class="chain-arrow">→</span>
     <span class="chain-step">Use a KD-tree when dimensions are low</span>
   </div>
-  <p>You've found neighbours by hand and watched scaling change a decision, written KNN in about 20 lines, and seen what k does to the boundary. You've seen its strengths, like predicting California house prices from location alone, and its weaknesses: noise columns that hide the real differences in its distances, probabilities of exactly 0 or 1, and predictions that get slower as the data grows. Days 5 to 11 learnt rules from the data; KNN learns none and lets the stored rows answer directly. It's the simplest way to use distance in machine learning. The same idea of distance between rows also drives unsupervised learning, such as <strong>K-means clustering</strong>, which groups rows that sit close together without using any labels at all. Before that, the next article looks at a model that predicts from probabilities instead of distances: <strong>Naive Bayes</strong>.</p>
-  <p style="margin-top:1rem;color:#9aa0c6;font-size:.9rem">Machine Learning, Day 12. Data Science with Shikhar.</p>
+  <p>You've found neighbours by hand and watched scaling change a decision, written KNN in about 20 lines, and seen what k does to the boundary. You've seen its strengths, like predicting California house prices from location alone, and its weaknesses: noise columns that hide the real differences in its distances, probabilities of exactly 0 or 1, and predictions that get slower as the data grows. Days 5 to 10 learnt rules from the data; KNN learns none and lets the stored rows answer directly. It's the simplest way to use distance in machine learning. The same idea of distance between rows also drives unsupervised learning, such as <strong>K-means clustering</strong>, which groups rows that sit close together without using any labels at all. Before that, the next article looks at a model that predicts from probabilities instead of distances: <strong>Naive Bayes</strong>.</p>
+  <p style="margin-top:1rem;color:#9aa0c6;font-size:.9rem">Machine Learning, Day 11. Data Science with Shikhar.</p>
 </div>
 </section>
 </article>
-      <footer class="foot"><span>Machine Learning, Day 12</span><a href="#top">Back to top</a></footer>
+      <footer class="foot"><span>Machine Learning, Day 11</span><a href="#top">Back to top</a></footer>
     </div>
   </main>
 </div>
