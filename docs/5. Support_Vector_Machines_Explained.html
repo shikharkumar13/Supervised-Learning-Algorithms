@@ -532,7 +532,7 @@ td .method-pill { margin: 0 2px 2px 0; }
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="#top">Machine Learning <span>Day 5</span></a>
+  <a class="brand" href="#top">Machine Learning <span>Day 13</span></a>
 
   <span class="spacer"></span>
   <span class="current" id="current" aria-live="polite"></span>
@@ -544,7 +544,7 @@ td .method-pill { margin: 0 2px 2px 0; }
     <div class="frame">
       <header class="hero" id="top">
         <div>
-          <p class="series">Machine Learning, Day 5</p>
+          <p class="series">Machine Learning, Day 13</p>
           <h1>Support Vector Machines Explained</h1>
           <p class="deck">When many lines separate your data perfectly, which one should you trust? SVMs answer with the widest possible street, plus a few clever ideas built on top of it. Every piece of maths is explained from the start, one step at a time.</p>
           <ul class="facts"><li>9 sections, from the first idea to real data</li><li>12 short code blocks and 8 charts, all with real output</li><li>Every formula explained piece by piece</li><li>Written for new learners</li></ul>
@@ -555,7 +555,7 @@ td .method-pill { margin: 0 2px 2px 0; }
 <section class="chapter tone-teal" id="start" data-label="" data-title="Introduction">
 <p>Imagine you run a coaching centre. For every student, you know two things: how many hours they study per day, and how many mock tests they have taken. At the end of the term, you also know who passed and who failed. Next term, you want to look at a new student's two numbers and say early, while there is still time to help, "this student is going to fail".</p>
 
-<p>In <a href="logistic_regression_explained.html">Day 4</a>, we solved exactly this kind of yes/no problem with <strong>Logistic Regression</strong>: a straight line (in log-odds) squeezed through a sigmoid to give a probability. But Day 4 also ended with a problem. When the two groups can be separated <em>perfectly</em> by a line, logistic regression never settles. Its weights keep growing, the S-curve gets steeper and steeper, and we had to add a penalty just to make it stop.</p>
+<p>In <a href="4.%20Logistic_Regression.html">Day 4</a>, we solved exactly this kind of yes/no problem with <strong>Logistic Regression</strong>: a straight line (in log-odds) squeezed through a sigmoid to give a probability. But Day 4 also ended with a problem. When the two groups can be separated <em>perfectly</em> by a line, logistic regression never settles. Its weights keep growing, the S-curve gets steeper and steeper, and we had to add a penalty just to make it stop.</p>
 
 <p>Perfectly separable data is a problem for logistic regression, but it also raises a simpler question. If <em>many</em> different lines all separate the passes from the fails without a single mistake, which one should we choose? They all get a perfect score on the students we already have. But they will not all do equally well on the students we haven't seen yet.</p>
 
@@ -1128,7 +1128,7 @@ C = 100   width = 0.65 | support vectors =  7 | students inside the street or wr
 
 <p>With C = 0.01 (left), violations are almost free, so the street is wide (4.00), and 52 of the 80 students are inside it or beyond it. All 52 become support vectors, plus 2 more that are exactly on its edges (54 in total), because every point that touches or enters the street helps to hold it in place. With C = 1 (middle), the street becomes narrower, 0.92: 8 students inside it, 11 support vectors in total. With C = 100 (right), the model pays a lot for every violation and squeezes the street to 0.65: 4 students inside, held by just 7 support vectors.</p>
 
-<p>Here is an interesting detail: all three get the same training accuracy, 97.5% (two students on the wrong side). Here, C did not change how many training points are misclassified. It changed how confidently the model wants the others to be classified, and how many points have an effect on the street. Which C works best on new students is a question for cross-validation, exactly like Day 4's penalty strength. We will tune it on real data in Section 8.</p>
+<p>Here is an interesting detail: all three get the same training accuracy, 97.5% (two students on the wrong side). Here, C did not change how many training points are misclassified. It changed how confidently the model wants the others to be classified, and how many points have an effect on the street. Which C works best on new students is a question for cross-validation, exactly like the penalty strength λ in Day 3. We will tune it on real data in Section 8.</p>
 
 <p>There is also one small change in the dual problem from Section 5: the pushes now have an upper limit, <strong class="num">0 ≤ αᵢ ≤ C</strong>. A point can push on the street, but never harder than C. Points inside the street, or on the wrong side, push with exactly C.</p>
 
@@ -1160,7 +1160,7 @@ C = 100   width = 0.65 | support vectors =  7 | students inside the street or wr
 
 <div class="friend">
   <div class="friend-label">Two familiar faces in the SVM objective</div>
-  <p>The ½‖w‖² term is exactly the Ridge (L2) penalty: it pulls the weights towards zero. In Day 4, we <em>added</em> a penalty to logistic regression to fix it on perfectly separable data. <mark class="key">An SVM has that penalty built in from the start.</mark> That is why perfectly separable data never sends its weights to infinity: the widest street is a clear, finite answer. And C plays the role of "1 / penalty strength": a large C means a weak penalty, and a small C means a strong one.</p>
+  <p>The ½‖w‖² term is exactly Day 3's Ridge (L2) penalty: it pulls the weights towards zero. In Day 4, we <em>added</em> a penalty to logistic regression to fix it on perfectly separable data. <mark class="key">An SVM has that penalty built in from the start.</mark> That is why perfectly separable data never sends its weights to infinity: the widest street is a clear, finite answer. And C plays the role of "1 / penalty strength": a large C means a weak penalty, and a small C means a strong one.</p>
 </div>
 
 <h3>6.4 Training an SVM with gradient descent</h3>
@@ -1361,7 +1361,7 @@ RBF kernel    : training accuracy 1.000, support vectors 36</pre></div>
 gamma = 1   : train accuracy 0.943 | test accuracy 0.944 | support vectors 73
 gamma = 50  : train accuracy 0.976 | test accuracy 0.911 | support vectors 175</pre></div><div class="chart-src">Code for this chart: <a href="support_vector_machines_code.py">support_vector_machines_code.py</a>, block 12</div></div>
 
-<p>With γ = 0.1 (left), the boundary is a gentle curve, which is too simple for the moon shapes (82% train, 86% test). With γ = 1 (middle), it follows the moons nicely: 94% on both training and test data. With γ = 50 (right), the bumps are so narrow that the boundary breaks into islands around small groups of points. Training accuracy goes up to 98%, but test accuracy drops to 91%, and 175 of the 210 training points have become support vectors. That is overfitting, in the same sense as Day 4: the model has started memorising the noise in the training data.</p>
+<p>With γ = 0.1 (left), the boundary is a gentle curve, which is too simple for the moon shapes (82% train, 86% test). With γ = 1 (middle), it follows the moons nicely: 94% on both training and test data. With γ = 50 (right), the bumps are so narrow that the boundary breaks into islands around small groups of points. Training accuracy goes up to 98%, but test accuracy drops to 91%, and 175 of the 210 training points have become support vectors. That is overfitting, in the same sense as Days 3 and 5: the model has started memorising the noise in the training data.</p>
 
 <div class="tbl-wrap">
   <table>
@@ -1383,7 +1383,7 @@ gamma = 50  : train accuracy 0.976 | test accuracy 0.911 | support vectors 175</
 <p class="step-no">Section 8</p>
 <h2>SVM in Python on Real Biopsies</h2>
 
-<p>Now let's use real data. The <strong>Wisconsin Breast Cancer dataset</strong> comes with scikit-learn, so you don't need to download it. Each of its 569 rows is a breast tumour biopsy. A doctor took a small sample with a fine needle, a microscope image of the cells was turned into digital form, and 30 measurements were calculated from it: the size, shape and texture of the cell nuclei (their average, their standard error, and their worst values). Each biopsy is labelled benign or malignant. It follows naturally from Day 4's diabetes example: a medical yes/no question where missing a positive case is costly.</p>
+<p>Now let's use real data. The <strong>Wisconsin Breast Cancer dataset</strong> comes with scikit-learn, so you don't need to download it. You have already met these tumours in Days 6, 7, 8, 11 and 12. Each of its 569 rows is a breast tumour biopsy. A doctor took a small sample with a fine needle, a microscope image of the cells was turned into digital form, and 30 measurements were calculated from it: the size, shape and texture of the cell nuclei (their average, their standard error, and their worst values). Each biopsy is labelled benign or malignant. It follows naturally from Day 4's diabetes example: a medical yes/no question where missing a positive case is costly.</p>
 
 <h3>8.1 Load the data</h3>
 
@@ -1418,7 +1418,7 @@ max        28.110   2501.000            0.163</pre></div>
 
 <h3>8.2 Why scaling is a must for SVMs</h3>
 
-<p>An SVM is built on distances: the width of the street, and, with the RBF kernel, the distance between points inside exp(−γ‖x − z‖²). When one feature is measured in thousands and another in hundredths, the big one completely controls every distance. A difference of 100 in area hides a difference of 0.05 in smoothness, even though the smoothness difference might be much more meaningful. In practice, the model only sees a few features. Let's measure it with 5-fold cross-validation on the training set:</p>
+<p>Like Day 11's KNN, an SVM is built on distances: the width of the street, and, with the RBF kernel, the distance between points inside exp(−γ‖x − z‖²). When one feature is measured in thousands and another in hundredths, the big one completely controls every distance. A difference of 100 in area hides a difference of 0.05 in smoothness, even though the smoothness difference might be much more meaningful. In practice, the model only sees a few features. Let's measure it with 5-fold cross-validation on the training set:</p>
 
 <div class="code-block"><div class="code-header"><span class="code-lang">Python</span><span class="code-desc">Why SVMs need scaling: the same model with and without StandardScaler</span></div><pre><code><span class="ln"><span class="kw">from</span> sklearn.svm <span class="kw">import</span> SVC</span>
 <span class="ln"><span class="kw">from</span> sklearn.pipeline <span class="kw">import</span> make_pipeline</span>
@@ -1513,7 +1513,7 @@ What each model says about the first 4 test biopsies:
 
 <div class="tbl-wrap">
   <table>
-    <thead><tr><th></th><th>Logistic regression (Day 4)</th><th>Support vector machine (Day 5)</th></tr></thead>
+    <thead><tr><th></th><th>Logistic regression (Day 4)</th><th>Support vector machine (Day 13)</th></tr></thead>
     <tbody>
       <tr><td>Main question</td><td>What is the probability of class 1?</td><td>Where is the widest street between the classes?</td></tr>
       <tr><td>Loss</td><td>Log loss: never exactly zero</td><td>Hinge loss: exactly zero for points off the street</td></tr>
@@ -1566,11 +1566,11 @@ What each model says about the first 4 test biopsies:
   </div>
   <p>You started with a coaching centre and ten students. Now you know why the widest street is the safest boundary, and how to measure it with nothing more than Pythagoras and a dot product. You know why only a few support vectors decide everything, how a single number C balances the width of the street against mistakes, and how the kernel trick lets straight-line maths draw curves. And you have seen it classify real tumour biopsies with 98% accuracy, using 56 of 455 training cases.</p>
   <p><mark class="key">Logistic regression asked "how likely?". The SVM asks "how far from the edge?".</mark> Both are worth knowing well, because the right tool depends on whether your problem needs a probability, a stable boundary, or both.</p>
-  <p style="margin-top:1rem;color:#9aa0c6;font-size:.9rem">Machine Learning, Day 5. Data Science with Shikhar.</p>
+  <p style="margin-top:1rem;color:#9aa0c6;font-size:.9rem">Machine Learning, Day 13. Data Science with Shikhar.</p>
 </div>
 </section>
       </article>
-      <footer class="foot"><span>Machine Learning, Day 5</span><a href="#top">Back to top</a></footer>
+      <footer class="foot"><span>Machine Learning, Day 13</span><a href="#top">Back to top</a></footer>
     </div>
   </main>
 </div>
