@@ -92,8 +92,6 @@ Read them in this order. Each article builds on the one before it and links back
 | 12 | **Naive Bayes** | Bayes' rule, the naive assumption, Laplace smoothing, Gaussian Naive Bayes, working in logs, overconfident probabilities, a spam filter | SMS Spam Collection (5,572 messages), Wisconsin Breast Cancer, Titanic | [.py](naive_bayes_code.py) | [Read the article](https://shikharkumar13.github.io/Supervised-Learning-Algorithms/Naive_Bayes_Algorithm.html) |
 | 13 | **Support Vector Machines** | Margin and support vectors, the optimisation problem, Lagrange multipliers and the dual, soft margin, hinge loss, the kernel trick, tuning C and gamma | Wisconsin Breast Cancer (569 biopsies) | [.py](support_vector_machines_code.py) | [Read the article](https://shikharkumar13.github.io/Supervised-Learning-Algorithms/13.%20Support_Vector_Machines_Explained.html) |
 
-> **To add the links:** replace each `ADD_URL_HERE` with the article's URL. If you host the HTML files in this repo, enable [GitHub Pages](https://pages.github.com/) (Settings, Pages, deploy from branch root) and the links will look like `https://<username>.github.io/<repo-name>/linear_regression_part_1.html`. GitHub does not render raw HTML from the file view, so Pages is what lets readers open them in the browser.
-
 ---
 
 ## What makes these articles different
