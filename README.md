@@ -1,8 +1,8 @@
 # Machine Learning Algorithms, Explained From Zero
 
-A beginner friendly series of in depth articles on the classic supervised learning algorithms: **Linear Regression, Regularization, Logistic Regression, Decision Trees, Ensemble Learning, Random Forests, AdaBoost, Gradient Boosting, XGBoost, K-Nearest Neighbors, Naive Bayes and Support Vector Machines.**
+A beginner friendly series of in depth articles on machine learning. It starts with **an Introduction to Machine Learning** (Day 0), then covers the classic supervised learning algorithms: **Linear Regression, Regularization, Logistic Regression, Decision Trees, Ensemble Learning, Random Forests, AdaBoost, Gradient Boosting, XGBoost, K-Nearest Neighbors, Naive Bayes and Support Vector Machines.**
 
-Each article starts with a small story and a handful of data points you can check by hand. It then builds every piece of maths from scratch, writes the model in plain Python, and finally runs the full workflow on a real public dataset. **No maths or machine learning background is assumed.** Every symbol is explained the first time it appears, and every number in the text comes from code that was actually run.
+Each algorithm article starts with a small story and a handful of data points you can check by hand. It then builds every piece of maths from scratch, writes the model in plain Python, and finally runs the full workflow on a real public dataset. **No maths or machine learning background is assumed.** Every symbol is explained the first time it appears, and every number in the text comes from code that was actually run.
 
 ---
 
@@ -18,6 +18,10 @@ You only need school level maths and a little Python.
 
 ## The topics
 
+### 0. Introduction to Machine Learning
+
+Start here if you are new. This article explains what machine learning is with simple stories and pictures, before any algorithm. It compares **writing rules by hand with learning rules from data** (a bank deciding loans, a spam filter), gives the **golden rule** for when ML is not the right tool, and explains why ML is everywhere right now. It then covers the **three types of learning** (supervised, unsupervised and reinforcement), the **ML workflow** from problem to prediction, how **AI, ML and deep learning** fit inside each other, **batch vs online learning**, **instance-based vs model-based** learning, and the main **challenges** (too little data, data that doesn't represent the real world, poor quality data, irrelevant features, overfitting and underfitting). It ends with a complete small example that predicts house prices, a one page list of important terms, and six questions to check yourself. On 20,000 made-up past loans, a model learns rules that a hand-written rule book misses: it approves a reliable freelancer that the fixed rules reject.
+
 ### 1. Linear Regression, Part 1: Building the Line From Zero
 
 Linear regression predicts a **number** (a price, a salary, a temperature) by drawing the best straight line through the data. Part 1 follows Arjun, a pricing analyst at a used car marketplace, as he tries to price cars from their age. Using just 12 cars and one feature, it builds the cost function (Mean Squared Error) one problem at a time, then shows two ways to find the best line: **gradient descent** (walking downhill step by step) and the **Normal Equation** (jumping straight to the answer). Two full rounds of training are worked out by hand, and then you write your own linear regression in about a dozen lines of Python.
@@ -28,7 +32,7 @@ Part 2 takes the same engine and makes it ready for real work. It adds **more fe
 
 ### 3. Regularization: Ridge, Lasso and Elastic Net
 
-Regularization fixes two problems that look different but have the same cause: **weights that make no sense** (mileage getting a positive weight on car price) and **overfitting** (a model that aces training and fails on new data). The fix is one small change to the cost function: make the model pay for every unit of weight it uses. The article builds **Ridge** (L2), **Lasso** (L1) and **Elastic Net** (both) from Article 1's own cost function, explains bias and variance from zero, and codes Ridge and Lasso from scratch. On a real dataset of 392 cars, a 164 column polynomial model with no penalty misses by 4.36 km/l on new cars. All three penalties bring that down to about 1.21 km/l, and Lasso does it while switching off 141 of the 164 columns.
+Regularization fixes two problems that look different but have the same cause: **weights that make no sense** (mileage getting a positive weight on car price) and **overfitting** (a model that aces training and fails on new data). The fix is one small change to the cost function: make the model pay for every unit of weight it uses. The article builds **Ridge** (L2), **Lasso** (L1) and **Elastic Net** (both) from Day 1's own cost function, explains bias and variance from zero, and codes Ridge and Lasso from scratch. On a real dataset of 392 cars, a 164 column polynomial model with no penalty misses by 4.36 km/l on new cars. All three penalties bring that down to about 1.21 km/l, and Lasso does it while switching off 141 of the 164 columns.
 
 ### 4. Logistic Regression Explained
 
@@ -74,10 +78,11 @@ When many lines separate two groups perfectly, which one should you trust? An SV
 
 ## The articles
 
-Read them in this order. Each article builds on the one before it and links back to it when it reuses an idea.
+Read them in this order, starting with Day 0. Each article builds on the one before it and links back to it when it reuses an idea.
 
-| # | Topic | What it covers | Dataset | Code | Article |
+| Day | Topic | What it covers | Dataset | Code | Article |
 |---|---|---|---|---|---|
+| 0 | **Introduction to Machine Learning** | What ML is, rules vs learning from data, when not to use ML, the 3 types of learning, the ML workflow, AI vs ML vs deep learning, batch vs online, instance vs model based, the main challenges | Made-up loans (20,000 rows), 8 houses for a price example | [.py](introduction_to_ml_code.py) | [Read the article](https://shikharkumar13.github.io/Supervised-Learning-Algorithms/0.%20Introduction_to_Machine_Learning.html) |
 | 1 | **Linear Regression, Part 1** | The straight line model, cost function, gradient descent, Normal Equation, training by hand, building it from scratch in Python | 12 used cars | [.py](linear_regression_part_1_code.py) | [Read the article](https://shikharkumar13.github.io/Supervised-Learning-Algorithms/1.%20Linear_Regression_Part_1.html) |
 | 2 | **Linear Regression, Part 2** | Multiple features and scaling, train/test workflow, MSE, RMSE, MAE, R², adjusted R², the five assumptions, polynomial regression | California Housing (20,640 rows) | [.py](linear_regression_part_2_code.py) | [Read the article](https://shikharkumar13.github.io/Supervised-Learning-Algorithms/2.%20Linear_Regression_Part_2.html) |
 | 3 | **Regularization** | Bias and variance, Ridge, Lasso and Elastic Net from scratch, fixing overfitting, tuning alpha with cross validation, how to choose | Auto MPG (392 cars) | [.py](regularization_code.py) | [Read the article](https://shikharkumar13.github.io/Supervised-Learning-Algorithms/3.%20Regularization_Ridge_Lasso.html) |
@@ -112,6 +117,7 @@ Each article has one companion Python file that contains **every code block from
 
 | File | Article | Needs |
 |---|---|---|
+| `introduction_to_ml_code.py` | Introduction to Machine Learning | numpy, pandas, matplotlib, scikit-learn |
 | `linear_regression_part_1_code.py` | Linear Regression, Part 1 | numpy, matplotlib, scikit-learn |
 | `linear_regression_part_2_code.py` | Linear Regression, Part 2 | numpy, pandas, matplotlib, scikit-learn, scipy, statsmodels |
 | `regularization_code.py` | Regularization | numpy, pandas, matplotlib, seaborn, scikit-learn |
@@ -132,14 +138,14 @@ Each article has one companion Python file that contains **every code block from
 git clone <this-repo>
 cd <this-repo>
 pip install numpy pandas matplotlib seaborn scikit-learn scipy statsmodels xgboost
-python linear_regression_part_1_code.py
+python introduction_to_ml_code.py
 ```
 
 You can also run the files **cell by cell**: the `# %%` markers work in VS Code, PyCharm and Jupyter.
 
 A few things to know:
 
-- **Internet is needed the first time** for several datasets: California Housing (downloaded by scikit-learn, or read from a public URL in the tree articles), Auto MPG (downloaded by seaborn), and Pima Indians Diabetes, the Titanic passengers and the SMS Spam Collection (read from public URLs). The Wisconsin Breast Cancer and Iris datasets ship with scikit-learn, so they need no download.
+- **Internet is needed the first time** for several datasets: California Housing (downloaded by scikit-learn, or read from a public URL in the tree articles), Auto MPG (downloaded by seaborn), and Pima Indians Diabetes, the Titanic passengers and the SMS Spam Collection (read from public URLs). The Wisconsin Breast Cancer and Iris datasets ship with scikit-learn, so they need no download. The Introduction to Machine Learning file makes its own small datasets, so it needs no download either.
 - **Some files take a few minutes** because they run grid searches or repeated cross validation: regularization, random forests, AdaBoost, gradient boosting and XGBoost. The regularization file may print `ConvergenceWarning` messages; these are expected and do not change the results.
 - **Timings will differ.** A few blocks in the tree articles print how long training took. Those numbers depend on your computer, so yours will not match the article exactly.
 - Small differences in the last decimal place are possible across library versions.
@@ -148,6 +154,8 @@ A few things to know:
 
 ```
 .
+├── introduction_to_machine_learning.html
+├── introduction_to_ml_code.py
 ├── linear_regression_part_1.html
 ├── linear_regression_part_1_code.py
 ├── linear_regression_part_2.html
